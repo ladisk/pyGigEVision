@@ -588,6 +588,19 @@ class TestFirewallPacket:
             rx.close()
             cam.close()
 
+    def test_port_zero_at_first_is_read_again_on_start(self):
+        cam = self._fake_camera()
+        gvcp = _FakeGvcp(scsp=0)
+        rx = GVSPReceiver(local_ip="127.0.0.1", gvcp_client=gvcp)
+        try:
+            gvcp._scsp = cam.getsockname()[1]
+            rx.start()
+            data, _ = cam.recvfrom(16)
+            assert data == b"\x00"
+        finally:
+            rx.close()
+            cam.close()
+
     def test_unreadable_register_skips_packet(self):
         rx = GVSPReceiver(local_ip="127.0.0.1", gvcp_client=_FakeGvcp(scsp=None))
         try:

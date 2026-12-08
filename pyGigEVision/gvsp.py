@@ -740,6 +740,8 @@ class GVSPReceiver:
         the camera address or port is unknown; send errors are ignored.
         """
         self._last_firewall_packet = time.monotonic()
+        if not self._camera_port and self._gvcp is not None:
+            self._camera_port = self._read_stream_source_port(self._gvcp)
         if self._camera_ip and self._camera_port:
             with contextlib.suppress(OSError):
                 self._sock.sendto(b"\x00", (self._camera_ip, self._camera_port))
