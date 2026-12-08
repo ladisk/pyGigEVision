@@ -61,7 +61,11 @@ def bootstrap(
     """
     client = GVCPClient(camera_ip)
     client.connect()
-    client.write_reg(REG_CCP, _CCP_EXCLUSIVE)
-    client.write_reg(REG_HEARTBEAT_TIMEOUT, heartbeat_ms)
-    xml, _filename = fetch_genicam_xml(client)
+    try:
+        client.write_reg(REG_CCP, _CCP_EXCLUSIVE)
+        client.write_reg(REG_HEARTBEAT_TIMEOUT, heartbeat_ms)
+        xml, _filename = fetch_genicam_xml(client)
+    except BaseException:
+        client.disconnect()
+        raise
     return client, xml
