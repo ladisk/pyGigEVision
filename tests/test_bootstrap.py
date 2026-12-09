@@ -3,6 +3,8 @@
 import importlib
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from pyGigEVision.standard import REG_CCP, REG_HEARTBEAT_TIMEOUT
 
 boot_mod = importlib.import_module("pyGigEVision.bootstrap")
@@ -23,3 +25,13 @@ def test_bootstrap_writes_ccp_and_heartbeat_then_fetches_xml():
     fake_client.write_reg.assert_any_call(REG_HEARTBEAT_TIMEOUT, 3000)
     assert xml == raw_xml
     assert client is fake_client
+
+
+def test_bootstrap_disconnects_when_xml_fetch_fails():
+    fake_client = MagicMock()
+    fake_client.read_mem.side_effect = OSError
+
+    with patch.object(boot_mod, "GVCPClient", return_value=fake_client), pytest.raises(OSError):
+        boot_mod.bootstrap("169.254.1.1")
+
+    fake_client.disconnect.assert_called_once()

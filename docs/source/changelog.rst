@@ -1,6 +1,12 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+- ``bootstrap`` disconnects the client when a step after ``connect()`` fails,
+  instead of leaving the heartbeat holding the camera's control privilege.
+
 Version 0.3.0
 -------------
 
