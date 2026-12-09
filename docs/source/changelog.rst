@@ -1,14 +1,14 @@
 Changelog
 =========
 
-Unreleased
-----------
+Version 0.3.1
+-------------
 
-- ``bootstrap`` disconnects the client when a step after ``connect()`` fails,
-  instead of leaving the heartbeat holding the camera's control privilege.
-- ``GVSPReceiver`` reads GevSCSP again in ``start()`` while the port is
-  unknown. Some cameras report 0 until the host's stream port is
-  written, so the packet was never sent.
+- ``bootstrap`` disconnects the client if a step after ``connect()`` fails.
+  Previously, the heartbeat kept control privilege on the camera.
+- ``GVSPReceiver`` reads GevSCSP again in ``start()`` if the stream source
+  port is unknown. Some cameras report 0 until the host writes the stream
+  port, so the receiver did not send the firewall packet.
 
 Version 0.3.0
 -------------
