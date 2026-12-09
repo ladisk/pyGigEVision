@@ -524,6 +524,8 @@ class GVSPReceiver:
             return
         self._stop_event.clear()
         self._last_block_id = None
+        if not self._camera_port and self._gvcp is not None:
+            self._camera_port = self._read_stream_source_port(self._gvcp)
         self._send_firewall_packet()
         self._thread = threading.Thread(target=self._receive_loop, daemon=True)
         self._thread.start()
